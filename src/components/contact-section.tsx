@@ -12,7 +12,7 @@ export default function ContactSection() {
   const handleWhatsAppRedirect = () => {
     const message = encodeURIComponent(`Emmm, ${request}`);
     const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`;
-    window.open(url, "_blank");
+    window.open(url, "_blank", "noopener,noreferrer");
   };
 
   return (

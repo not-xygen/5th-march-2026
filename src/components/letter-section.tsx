@@ -1,7 +1,23 @@
+"use client";
+
 import { motion } from "framer-motion";
+import { useMemo } from "react";
 import { Flower } from "./flower";
 
 export default function LetterSection() {
+  const flowers = useMemo(
+    () =>
+      Array.from({ length: 10 }, (_, i) => ({
+        id: `letter-flower-${i}`,
+        x: ((i * 137) % 1000) - 200,
+        y: 500 + ((i * 91) % 300),
+        scale: 0.5 + (((i * 29) % 100) / 100),
+        rotate: ((i * 13) % 40) - 20,
+        delay: (i % 7) * 0.3,
+      })),
+    []
+  );
+
   return (
     <div className="h-screen overflow-y-scroll snap-y snap-mandatory scroll-smooth">
       <svg className="absolute inset-0 w-full h-full" viewBox="0 0 600 800">
@@ -18,24 +34,15 @@ export default function LetterSection() {
         </defs>
 
         {/* Banyak bunga di bawah layar */}
-        {[...Array(10)].map((_, i) => {
-          const x = Math.random() * 1000 - 200; // Lebarkan area ke kiri & kanan
-          const y = 500 + Math.random() * 300; // Agak turun sedikit
-          const scale = 0.5 + Math.random() * 1; // Ukuran lebih bervariasi
-          const rotate = Math.random() * 40 - 20; // Putar sedikit
-          const delay = Math.random() * 2;
-
-          return (
-            <motion.g
-              // biome-ignore lint/suspicious/noArrayIndexKey: <intended>
-              key={i}
-              initial={{ scale: 0, opacity: 0, rotate: 0 }}
-              animate={{ scale, opacity: 1, rotate }}
-              transition={{ duration: 1, delay }}>
-              <Flower x={x} y={y} />
-            </motion.g>
-          );
-        })}
+        {flowers.map((flower) => (
+          <motion.g
+            key={flower.id}
+            initial={{ scale: 0, opacity: 0, rotate: 0 }}
+            animate={{ scale: flower.scale, opacity: 1, rotate: flower.rotate }}
+            transition={{ duration: 1, delay: flower.delay }}>
+            <Flower x={flower.x} y={flower.y} />
+          </motion.g>
+        ))}
       </svg>
 
       {/* Surat Ulang Tahun */}
