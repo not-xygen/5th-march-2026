@@ -41,7 +41,7 @@ export default function ParallaxRoses() {
   });
 
   return (
-    <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden" style={{ minHeight: "100%" }}>
+    <div className="absolute top-0 left-0 w-full z-[1] pointer-events-none overflow-hidden" style={{ height: `${windowHeight}px` }}>
       {petals.map((petal) => {
         // Calculate the absolute top pixel value dynamically
         const topPx = (petal.top / 100) * windowHeight;

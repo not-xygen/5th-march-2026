@@ -8,7 +8,7 @@ import FinalSurpriseSection from "@/components/final-surprise-section";
 
 export default function HomeContent() {
   return (
-    <main className="w-full relative bg-background selection:bg-primary-300 selection:text-foreground">
+    <main className="w-full relative bg-transparent selection:bg-primary-300 selection:text-foreground">
       {/* 
         We removed the strict snap point constraints to allow smooth
         parallax scrolling and better mobile experience. Fixed height
