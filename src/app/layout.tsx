@@ -5,6 +5,7 @@ import CustomCursor from "@/components/custom-cursor";
 import MusicPlayer from "@/components/music-player";
 import Preloader from "@/components/preloader";
 import BackgroundEffects from "@/components/background-effects";
+import ParallaxRoses from "@/components/parallax-roses";
 import "./globals.css";
 
 const playfair = Playfair_Display({
@@ -20,6 +21,15 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: "A Special Day | 5th March",
   description: "A premium, personalized birthday experience.",
+  icons: {
+    icon: [
+      { url: '/icon.png' },
+      { url: '/icon.svg', type: 'image/svg+xml' }
+    ],
+    apple: [
+      { url: '/apple-icon.png' }
+    ],
+  },
 };
 
 export default function RootLayout({
@@ -44,6 +54,7 @@ export default function RootLayout({
           <Preloader />
           <CustomCursor />
           <BackgroundEffects />
+          <ParallaxRoses />
           {children}
           <MusicPlayer />
         </ThemeProvider>
