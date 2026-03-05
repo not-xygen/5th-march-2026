@@ -1,74 +1,80 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { useMemo } from "react";
-import { Flower } from "./flower";
+import { motion, useInView } from "framer-motion";
+import { useRef, useEffect, useState } from "react";
 
-export default function LetterSection() {
-  const flowers = useMemo(
-    () =>
-      Array.from({ length: 10 }, (_, i) => ({
-        id: `letter-flower-${i}`,
-        x: ((i * 137) % 1000) - 200,
-        y: 500 + ((i * 91) % 300),
-        scale: 0.5 + (((i * 29) % 100) / 100),
-        rotate: ((i * 13) % 40) - 20,
-        delay: (i % 7) * 0.3,
-      })),
-    []
-  );
+const letterContent = `Halo Ayadipa sayangku!
+Bouquet digital ini aku bikin spesial banget buat ngerayain hari lahir kamu. Gemes banget ngeliat kamu yang selalu sukses bikin aku kagum setiap harinya. Aura kamu tuh luar biasa, selalu cantik dan keren banget yang bikin aku makin jatuh cinta.
+
+Walaupun kadang suka bawel dan susah dibilangin, anehnya itu yang justru bikin aku tambah sayang—karena aku tau di balik ketegasan kamu, ada hati yang super lembut dan penuh sayang buat aku. Perjalanan 23 tahun ini bener-bener ngebuktiin kalo kamu udah tumbuh jadi wanita hebat yang nggak cantiknya aja yang nambah, tapi juga penuh keunikan dan rasa peduli.
+
+Aku juga mau minta maaf ya sayang, belakangan ini lagi banyak kesulitan dan mungkin aku keliatannya kayak cuek atau nggak peduli. Padahal aslinya, aku peduli banget sama kamu dan selalu mikirin kamu. 
+
+Di umur yang baru ini, aku cuma berdoa semoga semua impian Dipa pelan-pelan terwujud. Ingat ya, I will always be here with you—bakal terus ngingetin kalau kamu lagi lupa, dan selalu siap sedia kasih pelukan paling hangat tiap kamu lagi ngambek.
+
+I love you so muchhhh, Ayadipa! Selamat ulang tahun yang ke-23 dari aku, orang nomor satumu yang paling ganteng, Dapa Kentang!`;
+
+const TypewriterText = ({ text, start }: { text: string; start: boolean }) => {
+  const [displayedText, setDisplayedText] = useState("");
+
+  useEffect(() => {
+    if (!start) return;
+    let i = 0;
+    const interval = setInterval(() => {
+      setDisplayedText(text.slice(0, i));
+      i++;
+      if (i > text.length) clearInterval(interval);
+    }, 40); // Slightly slower for better reading
+
+    return () => clearInterval(interval);
+  }, [text, start]);
 
   return (
-    <div className="h-screen overflow-y-scroll snap-y snap-mandatory scroll-smooth">
-      <svg className="absolute inset-0 w-full h-full" viewBox="0 0 600 800">
-        <title>Flower</title>
-        <defs>
-          <radialGradient id="petalGradient" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="cyan" />
-            <stop offset="100%" stopColor="lightcyan" />
-          </radialGradient>
-          <linearGradient id="leafGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="darkcyan" />
-            <stop offset="100%" stopColor="cyan" />
-          </linearGradient>
-        </defs>
+    <p className="font-sans whitespace-pre-wrap text-foreground/80 leading-relaxed text-base md:text-lg">
+      {displayedText}
+      {start && displayedText.length < text.length && (
+        <span className="animate-pulse shadow-glow">|</span>
+      )}
+    </p>
+  );
+};
 
-        {/* Banyak bunga di bawah layar */}
-        {flowers.map((flower) => (
-          <motion.g
-            key={flower.id}
-            initial={{ scale: 0, opacity: 0, rotate: 0 }}
-            animate={{ scale: flower.scale, opacity: 1, rotate: flower.rotate }}
-            transition={{ duration: 1, delay: flower.delay }}>
-            <Flower x={flower.x} y={flower.y} />
-          </motion.g>
-        ))}
-      </svg>
+export default function LetterSection() {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const isInView = useInView(containerRef, { once: true, margin: "-200px" });
 
-      {/* Surat Ulang Tahun */}
+  return (
+    <section className="min-h-screen py-32 px-4 flex items-center justify-center relative z-10">
+      <div className="absolute inset-0 bg-gradient-to-t from-primary-200/50 to-background/0 dark:from-primary-900/20 -z-10" />
+      
       <motion.div
-        className="absolute w-11/12 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-center z-10 bg-white p-8 rounded-lg shadow-lg"
-        initial={{ opacity: 0, y: 50 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 1, delay: 2 }}>
-        <h1 className="text-5xl md:text-7xl font-bold text-rose-700 drop-shadow-lg">
-          Happy Birthday Sayangkuuuu Ayadipaa!
-        </h1>
-        <p className="mt-4 text-xl md:text-lg text-gray-800">
-          Ayadipa sayangku! <br /> Hari ini aku bikin bouquet digital ini khusus
-          buat kamu, si kecil imut yang selalu bikin aku gemes setiap hari. Kamu
-          itu spesial banget, tau nggak? Auramu selalu gede dan hot banget,
-          bikin aku nggak bisa berhenti kagum sama kamu. Kadang gamau dengerin
-          aku, tapi justru itu yang bikin aku tambah sayang—karena di balik
-          sifatmu yang kuat itu, aku tau kamu sayang banget sama aku. 22 tahun
-          ini adalah bukti kamu tumbuh jadi cewek yang nggak cuma cantik luar
-          dalam, tapi juga penuh cinta dan keunikan. Semoga di umur baru ini,
-          semua mimpi-mimpi dipa jadi nyata, dan i will always be here with you,
-          ngingetin kamu kalo lupa, dan pelukin kamu kalo lagi ngambek. I love
-          you so muchhhh, Ayadipa, selamat ulang tahun dari aku yang selalu jadi
-          orang nomor satuu kamuuu, Dapa Kentang!
-        </p>
+        ref={containerRef}
+        initial={{ opacity: 0, scale: 0.95, y: 50 }}
+        animate={isInView ? { opacity: 1, scale: 1, y: 0 } : {}}
+        transition={{ duration: 1, ease: "easeOut" }}
+        className="w-full max-w-3xl glass-card rounded-3xl p-8 md:p-14 shadow-2xl relative overflow-hidden"
+      >
+        <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-primary-400 to-purple-500" />
+        
+        <motion.div
+          initial={{ opacity: 0, y: -20 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ delay: 0.5, duration: 0.8 }}
+          className="text-center mb-10"
+        >
+          <span className="text-primary-500 font-medium tracking-widest text-sm uppercase mb-3 block">A Letter For You</span>
+          <h2 className="text-4xl md:text-5xl font-serif font-bold text-foreground">
+            Happy 23rd Birthday ❤️
+          </h2>
+        </motion.div>
+
+        <div className="relative z-10 bg-white/40 dark:bg-black/40 backdrop-blur-sm p-6 md:p-8 rounded-2xl border border-white/20">
+          <TypewriterText text={letterContent} start={isInView} />
+        </div>
+
+        {/* Decorative elements */}
+        <div className="absolute -bottom-10 -right-10 text-primary-200 dark:text-primary-800/30 w-40 h-40 blur-3xl pointer-events-none" />
       </motion.div>
-    </div>
+    </section>
   );
 }

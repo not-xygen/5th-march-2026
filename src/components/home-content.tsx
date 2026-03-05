@@ -1,28 +1,28 @@
 "use client";
 
-import FlowerSection from "@/components/flower-section";
-import LetterSection from "@/components/letter-section";
+import HeroSection from "@/components/hero-section";
+import TimelineSection from "@/components/timeline-section";
 import GallerySection from "@/components/gallery-section";
-import ContactSection from "@/components/contact-section";
+import LetterSection from "@/components/letter-section";
+import FinalSurpriseSection from "@/components/final-surprise-section";
 
 export default function HomeContent() {
   return (
-    <div className="h-screen overflow-y-scroll snap-y snap-mandatory">
-      <section className="h-screen snap-start bg-gradient-to-br from-pink-200 via-rose-100 to-purple-200 flex items-center justify-center overflow-hidden relative">
-        <LetterSection />
-      </section>
-
-      <section className="h-screen snap-start flex items-center justify-center">
-        <FlowerSection />
-      </section>
-
-      <section className="h-screen snap-start bg-gradient-to-br from-pink-200 via-rose-100 to-purple-200 flex items-center justify-center overflow-hidden relative">
-        <GallerySection />
-      </section>
-
-      <section className="h-screen snap-start bg-gradient-to-br from-pink-200 via-rose-100 to-purple-200 flex items-center justify-center overflow-hidden relative">
-        <ContactSection />
-      </section>
-    </div>
+    <main className="w-full relative bg-background selection:bg-primary-300 selection:text-foreground">
+      {/* 
+        We removed the strict snap point constraints to allow smooth
+        parallax scrolling and better mobile experience. Fixed height
+        snapping often breaks on mobile browsers with dynamic toolbars.
+      */}
+      <HeroSection />
+      
+      <TimelineSection />
+      
+      <GallerySection />
+      
+      <LetterSection />
+      
+      <FinalSurpriseSection />
+    </main>
   );
 }
